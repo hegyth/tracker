@@ -1,0 +1,24 @@
+@use "@/shared/styles/variables" as *;
+
+.root {
+  max-width: 720px;
+  padding: $space-lg;
+  border-radius: $radius-md;
+  border: 1px dashed var(--app-border);
+  background: rgba(17, 24, 34, 0.65);
+}
+
+.title {
+  margin: 0 0 $space-sm;
+  font-size: 1.2rem;
+}
+
+.lead {
+  margin: 0;
+  color: var(--app-text-muted);
+  line-height: 1.5;
+}
+
+.extra {
+  margin-top: $space-md;
+}

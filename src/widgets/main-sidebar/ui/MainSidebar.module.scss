@@ -1,0 +1,76 @@
+@use "@/shared/styles/variables" as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  width: 72px;
+  min-width: 72px;
+  background: var(--app-surface);
+  border-right: 1px solid var(--app-border);
+  padding: $space-md 0;
+  gap: $space-lg;
+}
+
+.brand {
+  align-self: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--app-accent), var(--app-accent-dim));
+  color: var(--app-bg);
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  margin: 0 6px;
+  border-radius: 8px;
+  color: var(--app-text-muted);
+  text-decoration: none;
+  font-size: 0.65rem;
+  text-align: center;
+  line-height: 1.1;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.link:hover {
+  color: var(--app-text);
+  background: var(--app-surface-2);
+}
+
+.linkActive {
+  color: var(--app-accent);
+  background: rgba(61, 214, 224, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(61, 214, 224, 0.35);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+.label {
+  word-break: break-word;
+}

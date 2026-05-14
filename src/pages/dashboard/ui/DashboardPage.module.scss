@@ -1,0 +1,149 @@
+@use "@/shared/styles/variables" as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+  max-width: 1120px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: $space-lg;
+  align-items: center;
+  padding: $space-lg;
+  border-radius: $radius-md;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+}
+
+.ringWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: 10px solid var(--app-surface-2);
+  border-top-color: var(--app-accent);
+  border-right-color: var(--app-accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-36deg);
+}
+
+.ringLabel {
+  transform: rotate(36deg);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--app-accent);
+}
+
+.ringSub {
+  transform: rotate(36deg);
+  font-size: 0.7rem;
+  color: var(--app-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.identity {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.avatarThumb {
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-md;
+  object-fit: cover;
+  border: 1px solid var(--app-border);
+  margin-bottom: $space-sm;
+}
+
+.name {
+  margin: 0 0 $space-sm;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.meta {
+  margin: 0 0 $space-md;
+  color: var(--app-text-muted);
+  font-size: 0.95rem;
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.cta {
+  display: inline-flex;
+  padding: $space-sm $space-md;
+  border-radius: $radius-md;
+  background: var(--app-accent);
+  color: var(--app-bg);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.ctaSecondary {
+  display: inline-flex;
+  padding: $space-sm $space-md;
+  border-radius: $radius-md;
+  background: transparent;
+  color: var(--app-accent);
+  border: 1px solid rgba(61, 214, 224, 0.45);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: $space-md;
+}
+
+.tile {
+  padding: $space-md;
+  border-radius: $radius-md;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tileValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.tileLabel {
+  font-size: 0.8rem;
+  color: var(--app-text-muted);
+}
+
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .quick {
+    justify-content: center;
+  }
+}

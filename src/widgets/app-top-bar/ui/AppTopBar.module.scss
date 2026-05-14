@@ -1,0 +1,67 @@
+@use "@/shared/styles/variables" as *;
+
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  min-height: 52px;
+  padding: 0 $space-lg;
+  border-bottom: 1px solid var(--app-border);
+  background: rgba(10, 14, 20, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--app-text);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--app-text-muted);
+}
+
+.api {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--app-border);
+  color: var(--app-text-muted);
+}
+
+.api[data-online="true"] {
+  border-color: rgba(62, 207, 142, 0.45);
+  color: var(--app-win);
+}
+
+.apiDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--app-text-muted);
+}
+
+.api[data-online="true"] .apiDot {
+  background: var(--app-win);
+  box-shadow: 0 0 8px rgba(62, 207, 142, 0.7);
+}
+
+.apiHint {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .apiHint {
+    display: inline;
+  }
+}

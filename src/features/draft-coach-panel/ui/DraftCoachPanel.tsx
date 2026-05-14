@@ -6,6 +6,9 @@ import {
 } from "@/entities/dota-draft";
 import { useHeroCatalogStore } from "@/entities/hero-catalog";
 import { buildNeutralHeroSuggestions } from "@/features/draft-suggestions";
+import { GSI_PORT } from "@/shared/config/gsi";
+import type { HeroCatalogEntry } from "@/shared/lib/build-hero-catalog";
+import { HeroAvatar } from "@/shared/ui/HeroAvatar";
 import { Text } from "@/shared/ui/Text";
 
 import styles from "./DraftCoachPanel.module.scss";
@@ -41,73 +44,78 @@ export function DraftCoachPanel() {
 
   return (
     <section className={styles.root}>
-      <Text as="h2" variant="title" className={styles.title}>
-        Драфт (GSI)
-      </Text>
-      <Text as="p" variant="muted" className={styles.lead}>
-        Локальный сервер:{" "}
-        {gsiMeta
-          ? `http://${gsiMeta.host}:${gsiMeta.port}/`
-          : "…"}{" "}
-        — положите cfg в Dota 2 (см. `resources/gamestate_integration_tracker.cfg`).
-      </Text>
-
-      <div className={styles.row}>
-        <Text as="p" variant="caption">
-          Каталог героев STRATZ: {heroCount ? `${heroCount} шт.` : "не загружен"}
+      <div className={styles.head}>
+        <Text as="h2" variant="title" className={styles.title}>
+          Live draft
         </Text>
-        <Text as="p" variant="caption">
-          Последний GSI:{" "}
-          {receivedAt
-            ? new Date(receivedAt).toLocaleTimeString("ru-RU")
-            : "нет данных"}
+        <Text as="p" variant="muted" className={styles.lead}>
+          GSI{" "}
+          {gsiMeta
+            ? `http://${gsiMeta.host}:${gsiMeta.port}/`
+            : "…"}{" "}
+          · порт по умолчанию {GSI_PORT}
         </Text>
       </div>
 
+      <div className={styles.metaRow}>
+        <span className={styles.pill}>
+          Каталог: {heroCount ? `${heroCount} героев` : "не загружен"}
+        </span>
+        <span className={styles.pill}>
+          GSI:{" "}
+          {receivedAt
+            ? new Date(receivedAt).toLocaleTimeString("ru-RU")
+            : "нет данных"}
+        </span>
+      </div>
+
       {parsed ? (
-        <div className={styles.grid}>
-          <div>
-            <Text as="p" variant="body">
-              Карта: {parsed.mapName ?? "—"}
-            </Text>
-            <Text as="p" variant="muted">
-              Состояние: {parsed.gameState ?? "—"}
-            </Text>
+        <div className={styles.board}>
+          <div className={styles.mapRow}>
+            <span className={styles.mapName}>{parsed.mapName ?? "—"}</span>
+            <span className={styles.gameState}>
+              {parsed.gameState ?? "—"}
+            </span>
           </div>
-          <div className={styles.columns}>
-            <div>
-              <Text as="p" variant="body">
-                Team2 пики
-              </Text>
-              <ul className={styles.list}>
-                {parsed.team2Picks.map((id) => (
-                  <li key={`t2-${id}`}>{formatHero(heroesById, id)}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <Text as="p" variant="body">
-                Team3 пики
-              </Text>
-              <ul className={styles.list}>
-                {parsed.team3Picks.map((id) => (
-                  <li key={`t3-${id}`}>{formatHero(heroesById, id)}</li>
-                ))}
-              </ul>
-            </div>
+          <div className={styles.teams}>
+            <TeamColumn
+              label="Team 2"
+              accent="radiant"
+              picks={parsed.team2Picks}
+              bans={parsed.team2Bans}
+              heroesById={heroesById}
+            />
+            <TeamColumn
+              label="Team 3"
+              accent="dire"
+              picks={parsed.team3Picks}
+              bans={parsed.team3Bans}
+              heroesById={heroesById}
+            />
           </div>
         </div>
       ) : null}
 
       <div className={styles.suggestions}>
-        <Text as="p" variant="body">
-          Подсказки (MVP: свободные герои по алфавиту)
+        <Text as="h3" variant="title" className={styles.subTitle}>
+          Подсказки для пика
         </Text>
-        <ol className={styles.ordered}>
-          {suggestions.map((h) => (
-            <li key={h.id}>
-              {h.label}{" "}
-              <span className={styles.id}>(id {h.id})</span>
+        <Text as="p" variant="muted" className={styles.sHint}>
+          MVP: свободные герои (после загрузки каталога и GSI).
+        </Text>
+        <ol className={styles.sList}>
+          {suggestions.map((h, idx) => (
+            <li key={h.id} className={styles.sItem}>
+              <span className={styles.sRank}>{idx + 1}</span>
+              <HeroAvatar
+                src={heroesById[h.id]?.portraitUrl ?? ""}
+                name={h.label}
+                size="sm"
+              />
+              <div className={styles.sText}>
+                <span className={styles.sName}>{h.label}</span>
+                <span className={styles.sId}>id {h.id}</span>
+              </div>
             </li>
           ))}
         </ol>
@@ -116,6 +124,47 @@ export function DraftCoachPanel() {
   );
 }
 
-function formatHero(heroesById: Record<number, string>, id: number): string {
-  return heroesById[id] ?? `hero #${id}`;
+type TeamColumnProps = {
+  readonly label: string;
+  readonly accent: "radiant" | "dire";
+  readonly picks: readonly number[];
+  readonly bans: readonly number[];
+  readonly heroesById: Record<number, HeroCatalogEntry>;
+};
+
+function TeamColumn({
+  label,
+  accent,
+  picks,
+  bans,
+  heroesById,
+}: TeamColumnProps) {
+  return (
+    <div className={`${styles.team} ${styles[`team_${accent}`]}`}>
+      <span className={styles.teamLabel}>{label}</span>
+      <div className={styles.pickRow}>
+        {picks.map((id) => (
+          <div key={`p-${id}`} className={styles.pickCell}>
+            <HeroAvatar
+              src={heroesById[id]?.portraitUrl ?? ""}
+              name={heroesById[id]?.name ?? `#${id}`}
+              size="md"
+            />
+            <span className={styles.pickName}>
+              {heroesById[id]?.name ?? `#${id}`}
+            </span>
+          </div>
+        ))}
+      </div>
+      {bans.length > 0 ? (
+        <div className={styles.banRow}>
+          {bans.map((id) => (
+            <span key={`b-${id}`} className={styles.banChip}>
+              {heroesById[id]?.name ?? id}
+            </span>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
 }

@@ -1,0 +1,99 @@
+@use "@/shared/styles/variables" as *;
+
+.wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.error {
+  margin: 0;
+  padding: $space-sm $space-md;
+  border-radius: $radius-md;
+  border: 1px solid var(--app-loss);
+  color: var(--app-loss);
+  font-size: 0.9rem;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 280px;
+  max-height: calc(100vh - 200px);
+  overflow: auto;
+  border-radius: $radius-md;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  padding: $space-md;
+}
+
+.muted {
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: 0.9rem;
+}
+
+.table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.th,
+.td {
+  padding: $space-sm $space-md $space-sm 0;
+  text-align: left;
+  border-bottom: 1px solid var(--app-border);
+  vertical-align: top;
+}
+
+.th {
+  color: var(--app-text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mono {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+}
+
+.win {
+  color: var(--app-win);
+  font-weight: 600;
+}
+
+.loss {
+  color: var(--app-loss);
+  font-weight: 600;
+}
+
+.unknown {
+  color: var(--app-text-muted);
+}
+
+.clickRow {
+  cursor: pointer;
+}
+
+.clickRow:hover {
+  background: var(--app-surface-2);
+}
+
+.clickRow:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: -2px;
+}
+
+.sentinel {
+  height: 1px;
+  margin-top: $space-md;
+}
+
+@media (max-width: 960px) {
+  .scroll {
+    max-height: 60vh;
+  }
+}

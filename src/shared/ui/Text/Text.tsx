@@ -11,7 +11,7 @@ const VARIANT_CLASS: Record<Variant, string> = {
   caption: styles.caption,
 };
 
-type TextTag = "h1" | "h2" | "p" | "span";
+type TextTag = "h1" | "h2" | "h3" | "p" | "span";
 
 export type TextProps = {
   readonly as?: TextTag;

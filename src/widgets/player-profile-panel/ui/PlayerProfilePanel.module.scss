@@ -1,0 +1,121 @@
+@use "@/shared/styles/variables" as *;
+
+.root {
+  padding: $space-lg;
+  border-radius: $radius-md;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+}
+
+.title {
+  margin: 0 0 $space-md;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--app-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: $space-md;
+  margin-bottom: $space-lg;
+  padding-bottom: $space-md;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: $radius-md;
+  object-fit: cover;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface-2);
+  flex-shrink: 0;
+}
+
+.headText {
+  min-width: 0;
+  flex: 1;
+}
+
+.displayName {
+  margin: 0 0 $space-sm;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.link {
+  color: var(--app-accent);
+  font-size: 0.9rem;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.section {
+  margin-bottom: $space-lg;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.sectionTitle {
+  margin: 0 0 $space-sm;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.38fr) 1fr;
+  gap: 0;
+  font-size: 0.9rem;
+}
+
+.row {
+  display: contents;
+}
+
+.label {
+  padding: $space-sm $space-sm $space-sm 0;
+  color: var(--app-text-muted);
+  border-bottom: 1px solid var(--app-border);
+  align-self: center;
+}
+
+.value {
+  padding: $space-sm 0;
+  border-bottom: 1px solid var(--app-border);
+  word-break: break-word;
+  color: var(--app-text);
+}
+
+.grid > .label:nth-last-child(2),
+.grid > .value:last-child {
+  border-bottom: none;
+}
+
+.mono {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+
+.empty {
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: 0.95rem;
+}

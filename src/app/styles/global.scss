@@ -17,9 +17,26 @@ html {
   color-scheme: dark;
 }
 
+:root {
+  --app-bg: #{$color-bg};
+  --app-surface: #{$color-surface};
+  --app-surface-2: #{$color-surface-2};
+  --app-border: #{$color-border};
+  --app-text: #{$color-text};
+  --app-text-muted: #{$color-text-muted};
+  --app-accent: #{$color-accent};
+  --app-accent-dim: #{$color-accent-dim};
+  --app-win: #{$color-win};
+  --app-loss: #{$color-loss};
+}
+
 body {
   font-family: $font-sans;
-  background: $color-bg;
-  color: $color-text;
+  background: var(--app-bg);
+  color: var(--app-text);
   -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100%;
 }

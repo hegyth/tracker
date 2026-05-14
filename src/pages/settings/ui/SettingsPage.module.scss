@@ -1,0 +1,81 @@
+@use "@/shared/styles/variables" as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+  max-width: 640px;
+}
+
+.card {
+  padding: $space-lg;
+  border-radius: $radius-md;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+}
+
+.h2 {
+  margin: 0 0 $space-sm;
+  font-size: 1.1rem;
+}
+
+.lead {
+  margin: 0 0 $space-md;
+  color: var(--app-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  margin-bottom: $space-md;
+}
+
+.label {
+  font-size: 0.8rem;
+  color: var(--app-text-muted);
+}
+
+.input {
+  font: inherit;
+  padding: $space-sm $space-md;
+  border-radius: $radius-md;
+  border: 1px solid var(--app-border);
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.btn {
+  font: inherit;
+  cursor: pointer;
+  padding: $space-sm $space-md;
+  border-radius: $radius-md;
+  border: 1px solid var(--app-border);
+  background: var(--app-accent);
+  color: var(--app-bg);
+  font-weight: 600;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.code {
+  font-size: 0.85rem;
+  color: var(--app-accent);
+}
+
+.error {
+  margin: 0;
+  color: var(--app-loss);
+  font-size: 0.9rem;
+}

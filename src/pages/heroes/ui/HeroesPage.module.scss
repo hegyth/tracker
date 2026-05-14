@@ -1,0 +1,75 @@
+@use "@/shared/styles/variables" as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-md;
+}
+
+.search {
+  flex: 1;
+  min-width: 200px;
+  max-width: 420px;
+  font: inherit;
+  padding: $space-sm $space-md;
+  border-radius: $radius-md;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-text);
+}
+
+.count {
+  font-size: 0.85rem;
+  color: var(--app-text-muted);
+}
+
+.empty {
+  color: var(--app-text-muted);
+  margin: 0;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: $space-md;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding: $space-md;
+  border-radius: $radius-md;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.heroName {
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heroId {
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+}

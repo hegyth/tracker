@@ -1,0 +1,43 @@
+@use "@/shared/styles/variables" as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.sub {
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.link {
+  color: var(--app-accent);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.warn {
+  margin: 0;
+  color: var(--app-loss);
+  font-size: 0.9rem;
+}

@@ -1,3 +1,4 @@
+import type { HeroCatalogEntry } from "@/shared/lib/build-hero-catalog";
 import { mergeReservedHeroIds, type ParsedGsiDraft } from "@/entities/dota-draft";
 
 /**
@@ -5,14 +6,14 @@ import { mergeReservedHeroIds, type ParsedGsiDraft } from "@/entities/dota-draft
  * по алфавиту. Позже сюда можно подмешать винрейты STRATZ / контрпики.
  */
 export function buildNeutralHeroSuggestions(input: {
-  readonly heroesById: Record<number, string>;
+  readonly heroesById: Record<number, HeroCatalogEntry>;
   readonly draft: ParsedGsiDraft;
   readonly take: number;
 }): ReadonlyArray<{ readonly id: number; readonly label: string }> {
   const reserved = mergeReservedHeroIds(input.draft);
-  const candidates = Object.entries(input.heroesById)
-    .map(([id, label]) => ({ id: Number(id), label }))
-    .filter((h) => Number.isFinite(h.id) && !reserved.has(h.id))
+  const candidates = Object.values(input.heroesById)
+    .filter((h) => !reserved.has(h.id))
+    .map((h) => ({ id: h.id, label: h.name }))
     .sort((a, b) => a.label.localeCompare(b.label, "ru"));
 
   return candidates.slice(0, input.take);

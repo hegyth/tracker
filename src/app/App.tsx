@@ -1,5 +1,5 @@
-import { HomePage } from "@/pages/home";
+import { AppRouter } from "./router";
 
 export function App() {
-  return <HomePage />;
+  return <AppRouter />;
 }
