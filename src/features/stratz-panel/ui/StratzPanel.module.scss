@@ -1,0 +1,74 @@
+@use "@/shared/styles/variables" as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  padding: $space-lg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-surface;
+}
+
+.title {
+  font-size: 1.15rem;
+}
+
+.lead {
+  margin: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.label {
+  font-size: 0.85rem;
+  color: $color-text-muted;
+}
+
+.input {
+  font: inherit;
+  padding: $space-sm $space-md;
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+  background: $color-bg;
+  color: $color-text;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.button {
+  font: inherit;
+  cursor: pointer;
+  padding: $space-sm $space-md;
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+  background: $color-bg;
+  color: $color-text;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled):hover {
+    border-color: $color-accent;
+  }
+}
+
+.error {
+  margin: 0;
+  color: #ff8a8a;
+}
+
+.profile {
+  padding-top: $space-sm;
+  border-top: 1px solid $color-border;
+}

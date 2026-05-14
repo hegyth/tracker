@@ -1,0 +1,26 @@
+@use "@/shared/styles/variables" as *;
+
+.root {
+  margin: 0;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.body {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.muted {
+  font-size: 0.95rem;
+  color: $color-text-muted;
+}
+
+.caption {
+  font-size: 0.8rem;
+  color: $color-text-muted;
+}
